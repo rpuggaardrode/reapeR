@@ -1,1 +1,12 @@
-citation(auto = meta)
+citHeader("To cite this package, please use:")
+
+pkg <- citation(auto = meta)
+
+reaper <- bibentry(
+    bibtype = "Misc",
+    title = "REAPER: Robust Epoch And Pitch EstimatoR",
+    author = person("David", "Talkin"),
+    year = "2015",
+    url = "https://github.com/google/REAPER",
+    note = "Source of signal processing algorithms"
+)

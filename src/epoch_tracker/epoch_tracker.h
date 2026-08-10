@@ -15,6 +15,9 @@ limitations under the License.
 */
 // Author: dtalkin@google.com (David Talkin)
 
+// Modified by r.puggaard-rode@ling-phil.ox.ac.uk
+// (Rasmus Puggaard-Rode) to facilitate incorporation into the reapeR R package.
+
 // EpochTracker estimates the location of glottal closure instants
 // (GCI), also known as "epochs" from digitized acoustic speech
 // signals.  It simultaneously estimates the local fundamental

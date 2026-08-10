@@ -14,14 +14,12 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' snd <- file.path(system.file('extdata', package = 'reapeR'), '1.wav')
 #' epo <- reaper(snd, output = 'epochs')
 #' out_path <- file.path(tempdir(), 'epo.PointProcess')
 #' file.exists(out_path)
 #' write_praat_epochs(epo, tempdir(), 'epo')
 #' file.exists(out_path)
-#' }
 write_praat_epochs <- function(reaper_out, directory, filename) {
   newFile <- paste0(directory, '/', filename, '.PointProcess')
 

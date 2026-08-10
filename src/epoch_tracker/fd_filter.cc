@@ -19,6 +19,9 @@ limitations under the License.
 Author: David Talkin (dtalkin@google.com)
 */
 
+// Modified by r.puggaard-rode@ling-phil.ox.ac.uk
+// (Rasmus Puggaard-Rode) to facilitate incorporation into the reapeR R package.
+
 /*
 This class implements a general-purpose streaming FIR filter that is
 applied in the frequency domain for speed/efficiency.  Using

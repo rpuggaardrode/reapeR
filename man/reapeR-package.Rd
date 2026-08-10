@@ -4,9 +4,9 @@
 \name{reapeR-package}
 \alias{reapeR}
 \alias{reapeR-package}
-\title{reapeR: Robust Epoch and Pitch Estimation in R}
+\title{reapeR: Interface to the 'REAPER' Library}
 \description{
-Wrapper for David Talkin's 'Robust Epoch and Pitch EstimatoR' (REAPER) software for estimating pitch and glottal closure instants from recordings of speech.
+Wrapper for David Talkin's 'Robust Epoch and Pitch EstimatoR' (REAPER) software for estimating pitch and glottal closure instants from recordings of speech. For more information about the procedure, see \url{https://github.com/google/REAPER/tree/master}.
 }
 \seealso{
 Useful links:
@@ -17,7 +17,13 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Rasmus Puggaard-Rode \email{rasmus.puggaard-rode@ling-phil.ox.ac.uk} [copyright holder]
+\strong{Maintainer}: Rasmus Puggaard-Rode \email{rasmus.puggaard-rode@ling-phil.ox.ac.uk}
+
+Other contributors:
+\itemize{
+  \item David Talkin [contributor]
+  \item Google Inc. [copyright holder]
+}
 
 }
 \keyword{internal}

@@ -21,8 +21,11 @@
 #' seconds of epoch pulses outside of voiced intervals? Default is `0.01`.
 #' @param verbose Boolean; should messages be printed to the console?
 #'
-#' @returns A named list containing all of the output from the
-#' `epoch_tracker` procedure.
+#' @returns A list object with five elements: `epochs` gives the location
+#' of (voiced and unvoiced) epochs; `voicing` (same length as epochs) gives
+#' information about whether epochs are voiced; `f0` gives estimated pitch;
+#' `correlation` gives correlation between pitch estimates; `f0_interval`
+#' returns the value of `interval`.
 #' @export
 #'
 #' @examples

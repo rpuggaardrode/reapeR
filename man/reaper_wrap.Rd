@@ -44,8 +44,11 @@ seconds of epoch pulses outside of voiced intervals? Default is `0.01`.}
 \item{verbose}{Boolean; should messages be printed to the console?}
 }
 \value{
-A named list containing all of the output from the
-`epoch_tracker` procedure.
+A list object with five elements: `epochs` gives the location
+of (voiced and unvoiced) epochs; `voicing` (same length as epochs) gives
+information about whether epochs are voiced; `f0` gives estimated pitch;
+`correlation` gives correlation between pitch estimates; `f0_interval`
+returns the value of `interval`.
 }
 \description{
 Low-level wrapper for calling REAPER's `epoch_tracker` procedure

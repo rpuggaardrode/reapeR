@@ -1,12 +1,14 @@
 Package: reapeR
 Type: Package
-Title: Robust Epoch and Pitch Estimation in R
+Title: Interface to the 'REAPER' Library
 Version: 0.2.0
-Authors@R: 
+Authors@R: c(
   person("Rasmus", "Puggaard-Rode",
-  email = "rasmus.puggaard-rode@ling-phil.ox.ac.uk",
-  role = c("aut", "cre", "cph"))
-Description: Wrapper for David Talkin's 'Robust Epoch and Pitch EstimatoR' (REAPER) software for estimating pitch and glottal closure instants from recordings of speech.
+    email = "rasmus.puggaard-rode@ling-phil.ox.ac.uk",
+    role = c("aut", "cre")),
+  person("David", "Talkin", role = "ctb"),
+  person("Google Inc.", role = "cph"))
+Description: Wrapper for David Talkin's 'Robust Epoch and Pitch EstimatoR' (REAPER) software for estimating pitch and glottal closure instants from recordings of speech. For more information about the procedure, see <https://github.com/google/REAPER/tree/master>.
 Encoding: UTF-8
 LazyData: true
 Depends:

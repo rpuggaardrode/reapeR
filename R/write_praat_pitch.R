@@ -14,14 +14,12 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' snd <- file.path(system.file('extdata', package = 'reapeR'), '1.wav')
 #' pit <- reaper(snd, output = 'pitch')
 #' out_path <- file.path(tempdir(), 'pit.Pitch')
 #' file.exists(out_path)
 #' write_praat_pitch(pit, tempdir(), 'pit')
 #' file.exists(out_path)
-#' }
 write_praat_pitch <- function(reaper_out, directory, filename) {
   newFile <- paste0(directory, '/', filename, '.Pitch')
 

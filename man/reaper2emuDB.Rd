@@ -23,7 +23,7 @@ When pitch has been tracked over an EMU database, this function is used to
 import the measures to the database in the Simple Signal File Format.
 }
 \examples{
-\dontrun{
+\donttest{
 emuR::create_emuRdemoData(tempdir())
 db <- emuR::load_emuDB(file.path(tempdir(), 'emuR_demoData', 'ae_emuDB'))
 emuR::list_ssffTrackDefinitions(db)

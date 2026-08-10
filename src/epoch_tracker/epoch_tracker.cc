@@ -15,6 +15,9 @@ limitations under the License.
 */
 // Author: dtalkin@google.com (David Talkin)
 
+// Modified by r.puggaard-rode@ling-phil.ox.ac.uk
+// (Rasmus Puggaard-Rode) to facilitate incorporation into the reapeR R package.
+
 // Implementation of the EpochTracker class.  This does all of the
 // processing necessary to estimate the F0, voicing state and epochs
 // (glottal-closure instants) in human speech signals.  See

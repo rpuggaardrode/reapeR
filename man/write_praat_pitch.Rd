@@ -24,12 +24,10 @@ Convert the pitch estimates of REAPER to a `.Pitch` file that can be read by
 Praat.
 }
 \examples{
-\dontrun{
 snd <- file.path(system.file('extdata', package = 'reapeR'), '1.wav')
 pit <- reaper(snd, output = 'pitch')
 out_path <- file.path(tempdir(), 'pit.Pitch')
 file.exists(out_path)
 write_praat_pitch(pit, tempdir(), 'pit')
 file.exists(out_path)
-}
 }
