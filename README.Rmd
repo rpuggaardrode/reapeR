@@ -18,26 +18,23 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 <!-- badges: end -->
 
-`reapeR` is a developmental R package providing utilities for interacting with [David Talkin's *Ropust Epoch and Pitch EstimatoR* (REAPER) software](https://github.com/google/REAPER). REAPER provides precise pitch tracking and epoch estimation from speech data.  `reapeR` provides functionality for r (in bulk or on a single sound file), for running the pitch and epoch estimation algorithm, bulk structures, and for converting REAPER output into files that can be used with [Praat](https://www.fon.hum.uva.nl/praat/). 
-
-`reapeR` wraps the REAPER C++ code directly using an `Rcpp` interface, so *should* spare users the possible pain of installation (this will be handled by R).
+`reapeR` is an R package providing access to [David Talkin's *Ropust Epoch and Pitch EstimatoR* (REAPER) algorithm](https://github.com/google/REAPER). REAPER is a C++ library that provides precise pitch tracking and epoch estimation from speech data. `reapeR` provides access to relevant parts of the algorithm, with functions for running the pitch and epoch estimation algorithm (in bulk or on a single sound file), and for converting REAPER output into files that can be used with [Praat](https://www.fon.hum.uva.nl/praat/) and [EMU](https://ips-lmu.github.io/EMU.html). 
 
 If you run into any problems with the package, I'm happy to hear about them.
 
 ## Installation
 
-You can install the development version of `reapeR` from [GitHub](https://github.com/) with:
+`reapeR` is available on [CRAN](https://cran.r-project.org/web/packages/reapeR/index.html) and can be installed in the usual way:
 
 ``` {r}
 #| eval: false
 
-# install.packages('devtools')
-devtools::install_github('rpuggaardrode/reapeR')
+install.packages('reapeR')
 ```
 
 ## Running REAPER from R
 
-If REAPER was successfully installed, you can now run the software from R using the `reaper()` function. In the simplest use case, you just pass a single argument with the name of a sound file.
+You can now track pitch and estimate epochs using the `reaper()` function. In the simplest use case, you just pass a single argument with the name of a sound file.
 
 ```{r example}
 library(reapeR)
@@ -80,9 +77,68 @@ times <- seq(0, length(snd@left) / snd@samp.rate,
 plot(times, snd@left, type = 'l', xlab = 'Time (s)', ylab = '', yaxt = 'n',
      xlim = c(0.65, 0.95))
 abline(v = reaper_out$epochs[[1]], col='lightgrey')
+box()
 ```
 
-You can use the same arguments with `reaper()` as when running the program from the command line (pitch floor and ceiling, analysis interval, etc). These arguments can be inspected by calling `?reaper` from the console. If you're only interested in the `pitch` data frame, set `output = 'pitch'`. If you just want epochs, set `output = 'epochs'`. If you can't get the REAPER installation to work with the R package but you already have REAPER in your system and want to control it with R, you can set the path to your REAPER executable with the `exePath` argument.
+If you want *just* a data frame with pitch values, or *just* a vector of glottal closure instants, this can be controlled with the `output` argument. You also have access to a number of other potentially useful values estimated by REAPER. For example, the output `gci_cand` gives you access to the normalized cross-correlation at each candidate glottal closure instant, which could be one useful measure of voicing probability:
+
+```{r}
+gci_cand <- reaper('inst/extdata/1.wav', output = 'gci_cand')
+
+graphics::par(mar = c(0,2,0,2), mfrow = c(2,1), 
+              oma = c(5,4,3,4))
+
+plot(times, snd@left, type = 'l', xlab = 'Time (s)', ylab = '', yaxt = 'n', xaxt = 'n')
+plot(gci_cand$time, gci_cand$nccf, type = 'l')
+mtext('CCF (norm.)', side=2, line=3.5, cex=0.8)
+mtext('Time (s)', side=1, line=3, outer=T, cex=0.8)
+```
+
+The output `probs` gives a number of other measures related to voicing probability.
+
+```{r}
+probs <- reaper('inst/extdata/1.wav', output = 'probs')
+```
+
+This includes frame-wise probabilities of voicing onset an voicing offset:
+
+```{r}
+graphics::par(mar = c(0,2,0,2), mfrow = c(2,1), 
+              oma = c(5,4,3,4))
+
+plot(times, snd@left, type = 'l', xlab = 'Time (s)', ylab = '', yaxt = 'n', xaxt = 'n', xlim = c(0.55, 1.1))
+plot(probs$time, probs$voice_onset_prob, type = 'l', 
+     xlim = c(0.55, 1.1))
+mtext('Probability of voicing onset', side=2, line=3.5, cex=0.8)
+mtext('Time (s)', side=1, line=3, outer=T, cex=0.8)
+```
+
+```{r}
+graphics::par(mar = c(0,2,0,2), mfrow = c(2,1), 
+              oma = c(5,4,3,4))
+
+plot(times, snd@left, type = 'l', xlab = 'Time (s)', ylab = '', yaxt = 'n', xaxt = 'n', xlim = c(0.55, 1.1))
+plot(probs$time, probs$voice_offset_prob, type = 'l', 
+     xlim = c(0.55, 1.1))
+mtext('Probability of voicing offset', side=2, line=3.5, cex=0.8)
+mtext('Time (s)', side=1, line=3, outer=T, cex=0.8)
+```
+
+This output also includes REAPER's "pseudo-probability of voicing" measure, which corresponds to normalized bandpassed RMS amplitude: 
+
+```{r}
+graphics::par(mar = c(0,2,0,2), mfrow = c(2,1), 
+              oma = c(5,4,3,4))
+
+plot(times, snd@left, type = 'l', xlab = 'Time (s)', ylab = '', yaxt = 'n', xaxt = 'n')
+plot(probs$time, probs$prob_voiced, type = 'l')
+mtext('Pseudo-probability of voicing', side=2, line=3.5, cex=0.8)
+mtext('Time (s)', side=1, line=3, outer=T, cex=0.8)
+```
+
+For debugging, you can also get the `resids` output, containing things like filtering residuals.
+
+`reaper()` accepts arguments like start and end times, channel to be used for analysis, pitch floor and ceiling, analysis interval etc. These arguments can be inspected by calling `?reaper` from the console.
 
 If you want to run REAPER on all files in a directory, you can do so with the `reaper_bulk()` function, where you pass the path to a directory instead of the path to a sound file:
 
@@ -98,7 +154,7 @@ Additionally, the `praat_output` argument can be set to `TRUE`, in which case th
 
 ## Working with REAPER output
 
-If you don't want to call REAPER from R or can't get the command line interface to work, the library also comes with several functions to work with REAPER output files.
+If you already have REAPER files lying around, the library also comes with several functions to work with REAPER output files.
 
 `read_pitch_out()` will read an ASCII-formatted REAPER pitch output file (saved with `-f filename -a`) as a well-formatted tibble.
 
@@ -114,6 +170,10 @@ epochsOut <- read_epochs_out('inst/extdata/epochs')
 epochsOut
 ```
 
+## Working with output in Praat
+
 If you're interested in working with this output in Praat, the `write_praat_pitch()` function will save a tibble with pitch output as a `.Pitch` file, and the `write_praat_epochs()` function will save a vector with epoch output as a `.PointProcess` file.
+
+## Working with output in EMU
 
 If you want to import REAPER-estimated pitch into an [EMU database](https://rpuggaardrode.github.io/emuintro/), you can import a tibble with pitch output to a database using the `reaper2emuDB()` function.
