@@ -108,8 +108,10 @@ reaper_bulk <- function(directory, output = c('pitch', 'epochs'),
         if ('probs' %in% output) probs <- rbind(probs, dat$probs)
         if (praat_output) {
           if (inherits(directory, 'emuDBhandle')) {
-            write_praat_pitch(dat$pitch, praat_output_dir,
-                              gsub('.*emuDB/', praat_output_dir,
+            write_praat_pitch(dat$pitch, '',
+                              gsub('.*emuDB/',
+                                   paste0(gsub('\\\\', '/', praat_output_dir),
+                                          '/'),
                                    gsub('.wav', '', f)))
           } else {
             write_praat_pitch(dat$pitch, praat_output_dir,
@@ -133,8 +135,10 @@ reaper_bulk <- function(directory, output = c('pitch', 'epochs'),
         if ('probs' %in% output) probs <- rbind(probs, dat$probs)
         if (praat_output) {
           if (inherits(directory, 'emuDBhandle')) {
-            write_praat_pitch(dat$pitch, praat_output_dir,
-                              gsub('.*emuDB/', praat_output_dir,
+            write_praat_pitch(dat$pitch, '',
+                              gsub('.*emuDB/',
+                                   paste0(gsub('\\\\', '/', praat_output_dir),
+                                          '/'),
                                    gsub('.wav', '', f)))
           } else {
             write_praat_pitch(dat$pitch, praat_output_dir,

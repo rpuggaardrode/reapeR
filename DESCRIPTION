@@ -1,7 +1,7 @@
 Package: reapeR
 Type: Package
 Title: Interface to the 'REAPER' Library
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: c(
   person("Rasmus", "Puggaard-Rode",
     email = "rasmus.puggaard-rode@ling-phil.ox.ac.uk",

@@ -56,6 +56,7 @@ reaper <- function(file, start = 0, end = Inf, channel=1, f0min=40, f0max=500,
                    force_list_output = FALSE, verbose = FALSE) {
 
   if (!file.exists(file)) stop('File does not exist')
+  file <- gsub('\\\\', '/', file)
 
   if (!any(output %in% c('pitch', 'epochs', 'gci_cand', 'resids', 'probs'))) {
     stop('Legal outputs are: pitch, epochs, gci_cand, resids, probs')

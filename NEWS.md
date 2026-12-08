@@ -1,3 +1,7 @@
+## Version 0.2.1
+* Fixed file naming bug that made it impossible to bulk estimate pitch on an
+EMU database with Praat output.
+
 ## Version 0.2.0
 * Removed the subdirectories `wave` and `core` from the REAPER build, as they're
 only used for file IO.

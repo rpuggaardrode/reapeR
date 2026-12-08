@@ -21,7 +21,11 @@
 #' write_praat_pitch(pit, tempdir(), 'pit')
 #' file.exists(out_path)
 write_praat_pitch <- function(reaper_out, directory, filename) {
-  newFile <- paste0(directory, '/', filename, '.Pitch')
+  if (directory != '') {
+    newFile <- paste0(directory, '/', filename, '.Pitch')
+  } else {
+    newFile <- paste0(filename, '.Pitch')
+  }
 
   toWrite <- paste('File type = "ooTextFile"',
                    'Object class = "Pitch 1"', '',
